@@ -6,12 +6,18 @@ import { routes } from './app.routes';
 import { authInterceptor } from './core/http/auth.interceptor';
 import { correlationIdInterceptor } from './core/http/correlation-id.interceptor';
 import { timeoutInterceptor } from './core/http/timeout.interceptor';
+import { MockAlertsRepository } from './core/mocks/mock-alerts.repository';
+import { MockClinicalConsultationRepository } from './core/mocks/mock-clinical-consultation.repository';
 import { MockIdentityRepository } from './core/mocks/mock-identity.repository';
 import { MockNotificationsRepository } from './core/mocks/mock-notifications.repository';
 import { HttpNotificationsRepository } from './core/notifications/http-notifications.repository';
 import { NOTIFICATIONS_REPOSITORY } from './core/notifications/notifications.repository';
 import { HttpIdentityRepository } from './features/auth/data/http-identity.repository';
 import { IDENTITY_REPOSITORY } from './features/auth/data/identity.repository';
+import { ALERTS_REPOSITORY } from './features/professional/patient/alerts/data/alerts.repository';
+import { HttpAlertsRepository } from './features/professional/patient/alerts/data/http-alerts.repository';
+import { CLINICAL_CONSULTATION_REPOSITORY } from './features/professional/patient/data/clinical-consultation.repository';
+import { HttpClinicalConsultationRepository } from './features/professional/patient/data/http-clinical-consultation.repository';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -35,6 +41,18 @@ export const appConfig: ApplicationConfig = {
       useClass: environment.useMocks
         ? MockNotificationsRepository
         : HttpNotificationsRepository,
+    },
+    {
+      provide: CLINICAL_CONSULTATION_REPOSITORY,
+      useClass: environment.useMocks
+        ? MockClinicalConsultationRepository
+        : HttpClinicalConsultationRepository,
+    },
+    {
+      provide: ALERTS_REPOSITORY,
+      useClass: environment.useMocks
+        ? MockAlertsRepository
+        : HttpAlertsRepository,
     },
   ],
 };
