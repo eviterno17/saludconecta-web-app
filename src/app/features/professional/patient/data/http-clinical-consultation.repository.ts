@@ -7,13 +7,17 @@ import {
   ProvenanceDetail,
 } from '../../../../core/models/clinical.models';
 import {
+  ClinicalDocument,
+  ClinicalDocumentType,
   ClinicalSummary,
+  DocumentPage,
   HistoryFilter,
   HistoryPage,
   ObservationFilter,
   ObservationPage,
   ObservationSeries,
   PatientAuthorizationStatus,
+  ReferenceItem,
 } from './clinical-consultation.models';
 import { ClinicalConsultationRepository } from './clinical-consultation.repository';
 
@@ -105,6 +109,55 @@ export class HttpClinicalConsultationRepository
   getEstablishments(): Observable<Establishment[]> {
     return this.http.get<Establishment[]>(
       `${this.config.apiBaseUrl}/api/v1/establishments`,
+    );
+  }
+
+  getDocuments(
+    patientId: string,
+    type?: ClinicalDocumentType,
+    page = 1,
+    size = 20,
+  ): Observable<DocumentPage> {
+    let params = new HttpParams()
+      .set('page', String(page))
+      .set('size', String(size));
+    if (type) {
+      params = params.set('type', type);
+    }
+    return this.http.get<DocumentPage>(
+      `${this.config.apiBaseUrl}/api/v1/patients/${patientId}/documents`,
+      { params },
+    );
+  }
+
+  getDocument(
+    patientId: string,
+    documentId: string,
+  ): Observable<ClinicalDocument> {
+    return this.http.get<ClinicalDocument>(
+      `${this.config.apiBaseUrl}/api/v1/patients/${patientId}/documents/${documentId}`,
+    );
+  }
+
+  getDocumentContent(patientId: string, documentId: string): Observable<Blob> {
+    return this.http.get(
+      `${this.config.apiBaseUrl}/api/v1/patients/${patientId}/documents/${documentId}/content`,
+      { responseType: 'blob' },
+    );
+  }
+
+  getReferences(patientId: string): Observable<ReferenceItem[]> {
+    return this.http.get<ReferenceItem[]>(
+      `${this.config.apiBaseUrl}/api/v1/patients/${patientId}/references`,
+    );
+  }
+
+  getCounterReference(
+    patientId: string,
+    referenceId: string,
+  ): Observable<ClinicalDocument> {
+    return this.http.get<ClinicalDocument>(
+      `${this.config.apiBaseUrl}/api/v1/patients/${patientId}/references/${referenceId}/counter-reference`,
     );
   }
 }

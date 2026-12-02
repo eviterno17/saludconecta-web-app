@@ -6,7 +6,10 @@ import {
   ProvenanceDetail,
 } from '../models/clinical.models';
 import {
+  ClinicalDocument,
+  ClinicalDocumentType,
   ClinicalSummary,
+  DocumentPage,
   HistoryEntry,
   HistoryFilter,
   HistoryPage,
@@ -15,6 +18,7 @@ import {
   ObservationPage,
   ObservationSeries,
   PatientAuthorizationStatus,
+  ReferenceItem,
 } from '../../features/professional/patient/data/clinical-consultation.models';
 import { ClinicalConsultationRepository } from '../../features/professional/patient/data/clinical-consultation.repository';
 
@@ -500,8 +504,259 @@ export class MockClinicalConsultationRepository
     });
   }
 
+  private readonly documentsByPatient: Record<string, ClinicalDocument[]> = {
+    '22222222-0000-0000-0000-000000000001': [
+      {
+        documentId: 'doc-1',
+        type: 'DISCHARGE_SUMMARY',
+        title: 'Epicrisis de emergencia · Hiperglicemia',
+        date: '2026-11-26T10:30:00Z',
+        contentType: 'application/pdf',
+        contentAvailable: true,
+        provenance: {
+          sourceId: 'fuente-b',
+          establishmentId: '11111111-0000-0000-0000-000000000002',
+          establishmentName: 'Hospital Regional',
+          recordedAt: '2026-11-26T10:30:00Z',
+          author: 'Martín Vega',
+          validationStatus: 'VALIDATED',
+        },
+      },
+      {
+        documentId: 'doc-2',
+        type: 'REFERRAL',
+        title: 'Hoja de referencia · Endocrinología',
+        date: '2026-10-12T10:00:00Z',
+        contentType: 'application/pdf',
+        contentAvailable: true,
+        relatedDocumentId: 'doc-3',
+        provenance: {
+          sourceId: 'fuente-a',
+          establishmentId: '11111111-0000-0000-0000-000000000001',
+          establishmentName: 'C.S. Santa Rosa',
+          recordedAt: '2026-10-12T10:00:00Z',
+          author: 'Luis Mendoza',
+          validationStatus: 'VALIDATED',
+        },
+      },
+      {
+        documentId: 'doc-3',
+        type: 'COUNTER_REFERRAL',
+        title: 'Contrarreferencia · Evaluación por Endocrinología',
+        date: '2026-11-05T11:20:00Z',
+        contentType: 'application/pdf',
+        contentAvailable: true,
+        relatedDocumentId: 'doc-2',
+        provenance: {
+          sourceId: 'fuente-b',
+          establishmentId: '11111111-0000-0000-0000-000000000002',
+          establishmentName: 'Hospital Regional',
+          recordedAt: '2026-11-05T11:20:00Z',
+          author: 'Martín Vega',
+          validationStatus: 'VALIDATED',
+        },
+      },
+      {
+        documentId: 'doc-4',
+        type: 'DISCHARGE_SUMMARY',
+        title: 'Resumen de atención anterior',
+        date: '2026-08-10T10:15:00Z',
+        contentType: 'application/pdf',
+        contentAvailable: false,
+        provenance: {
+          sourceId: 'fuente-a',
+          establishmentId: '11111111-0000-0000-0000-000000000001',
+          establishmentName: 'C.S. Santa Rosa',
+          recordedAt: '2026-08-10T10:15:00Z',
+          author: 'Luis Mendoza',
+          validationStatus: 'VALIDATED',
+        },
+      },
+    ],
+  };
+
+  private readonly referencesByPatient: Record<string, ReferenceItem[]> = {
+    '22222222-0000-0000-0000-000000000001': [
+      {
+        referenceId: 'ref-1',
+        document: {
+          documentId: 'doc-2',
+          type: 'REFERRAL',
+          title: 'Hoja de referencia · Endocrinología',
+          date: '2026-10-12T10:00:00Z',
+          contentType: 'application/pdf',
+          contentAvailable: true,
+          relatedDocumentId: 'doc-3',
+          provenance: {
+            sourceId: 'fuente-a',
+            establishmentId: '11111111-0000-0000-0000-000000000001',
+            establishmentName: 'C.S. Santa Rosa',
+            recordedAt: '2026-10-12T10:00:00Z',
+            author: 'Luis Mendoza',
+            validationStatus: 'VALIDATED',
+          },
+        },
+        originEstablishment: {
+          establishmentId: '11111111-0000-0000-0000-000000000001',
+          name: 'C.S. Santa Rosa',
+        },
+        destinationEstablishment: {
+          establishmentId: '11111111-0000-0000-0000-000000000002',
+          name: 'Hospital Regional',
+        },
+        reason: 'Evaluación metabólica y ajuste terapéutico de insulina/metformina',
+        hasCounterReference: true,
+      },
+      {
+        referenceId: 'ref-2',
+        document: {
+          documentId: 'doc-2',
+          type: 'REFERRAL',
+          title: 'Hoja de referencia · Oftalmología',
+          date: '2026-11-28T09:00:00Z',
+          contentType: 'application/pdf',
+          contentAvailable: true,
+          provenance: {
+            sourceId: 'fuente-a',
+            establishmentId: '11111111-0000-0000-0000-000000000001',
+            establishmentName: 'C.S. Santa Rosa',
+            recordedAt: '2026-11-28T09:00:00Z',
+            author: 'Luis Mendoza',
+            validationStatus: 'VALIDATED',
+          },
+        },
+        originEstablishment: {
+          establishmentId: '11111111-0000-0000-0000-000000000001',
+          name: 'C.S. Santa Rosa',
+        },
+        destinationEstablishment: {
+          establishmentId: '11111111-0000-0000-0000-000000000002',
+          name: 'Hospital Regional',
+        },
+        reason: 'Despistaje anual de retinopatía diabética',
+        hasCounterReference: false,
+      },
+    ],
+  };
+
   getEstablishments(): Observable<Establishment[]> {
     return of([...this.establishmentsData]);
+  }
+
+  getDocuments(
+    patientId: string,
+    type?: ClinicalDocumentType,
+    page = 1,
+    size = 20,
+  ): Observable<DocumentPage> {
+    if (!this.summaryByPatient[patientId]) {
+      return this.forbiddenError();
+    }
+    let items = [...(this.documentsByPatient[patientId] ?? [])];
+    if (type) {
+      items = items.filter((d) => d.type === type);
+    }
+    return of({
+      status: items.length > 0 ? 'AVAILABLE' : 'NOT_AVAILABLE',
+      items,
+      page,
+      size,
+      total: items.length,
+    });
+  }
+
+  getDocument(
+    patientId: string,
+    documentId: string,
+  ): Observable<ClinicalDocument> {
+    const doc = (this.documentsByPatient[patientId] ?? []).find(
+      (d) => d.documentId === documentId,
+    );
+    if (!doc) {
+      return throwError(
+        () =>
+          new HttpErrorResponse({
+            status: 404,
+            error: {
+              title: 'Documento no encontrado',
+              status: 404,
+              detail: 'El documento solicitado no se encuentra disponible.',
+            },
+          }),
+      );
+    }
+    return of(doc);
+  }
+
+  getDocumentContent(patientId: string, documentId: string): Observable<Blob> {
+    const doc = (this.documentsByPatient[patientId] ?? []).find(
+      (d) => d.documentId === documentId,
+    );
+    if (!doc || !doc.contentAvailable) {
+      return throwError(
+        () =>
+          new HttpErrorResponse({
+            status: 404,
+            error: {
+              title: 'Contenido no disponible',
+              status: 404,
+              detail: 'El contenido binario no está disponible.',
+            },
+          }),
+      );
+    }
+    return of(
+      new Blob(['%PDF-1.4 SaludConecta Mock'], { type: doc.contentType }),
+    );
+  }
+
+  getReferences(patientId: string): Observable<ReferenceItem[]> {
+    if (!this.summaryByPatient[patientId]) {
+      return this.forbiddenError();
+    }
+    return of([...(this.referencesByPatient[patientId] ?? [])]);
+  }
+
+  getCounterReference(
+    patientId: string,
+    referenceId: string,
+  ): Observable<ClinicalDocument> {
+    const ref = (this.referencesByPatient[patientId] ?? []).find(
+      (r) => r.referenceId === referenceId,
+    );
+    if (!ref || !ref.hasCounterReference) {
+      return throwError(
+        () =>
+          new HttpErrorResponse({
+            status: 404,
+            error: {
+              title: 'Sin contrarreferencia vinculada',
+              status: 404,
+              detail:
+                'No existe un vínculo explícito de contrarreferencia; esto no implica que la atención no ocurrió.',
+            },
+          }),
+      );
+    }
+    const linked = (this.documentsByPatient[patientId] ?? []).find(
+      (d) =>
+        d.documentId === ref.document.relatedDocumentId ||
+        d.type === 'COUNTER_REFERRAL',
+    );
+    if (!linked) {
+      return throwError(
+        () =>
+          new HttpErrorResponse({
+            status: 404,
+            error: {
+              title: 'Contrarreferencia no disponible',
+              status: 404,
+              detail: 'No se encontró la contrarreferencia.',
+            },
+          }),
+      );
+    }
+    return of(linked);
   }
 
   private forbiddenError(): Observable<never> {

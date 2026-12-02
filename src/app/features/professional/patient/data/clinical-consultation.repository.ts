@@ -5,13 +5,17 @@ import {
   ProvenanceDetail,
 } from '../../../../core/models/clinical.models';
 import {
+  ClinicalDocument,
+  ClinicalDocumentType,
   ClinicalSummary,
+  DocumentPage,
   HistoryFilter,
   HistoryPage,
   ObservationFilter,
   ObservationPage,
   ObservationSeries,
   PatientAuthorizationStatus,
+  ReferenceItem,
 } from './clinical-consultation.models';
 
 export interface ClinicalConsultationRepository {
@@ -33,6 +37,19 @@ export interface ClinicalConsultationRepository {
     code: string,
   ): Observable<ObservationSeries>;
   getEstablishments(): Observable<Establishment[]>;
+  getDocuments(
+    patientId: string,
+    type?: ClinicalDocumentType,
+    page?: number,
+    size?: number,
+  ): Observable<DocumentPage>;
+  getDocument(patientId: string, documentId: string): Observable<ClinicalDocument>;
+  getDocumentContent(patientId: string, documentId: string): Observable<Blob>;
+  getReferences(patientId: string): Observable<ReferenceItem[]>;
+  getCounterReference(
+    patientId: string,
+    referenceId: string,
+  ): Observable<ClinicalDocument>;
 }
 
 export const CLINICAL_CONSULTATION_REPOSITORY =
