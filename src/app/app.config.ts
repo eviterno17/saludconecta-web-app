@@ -10,6 +10,7 @@ import { MockAlertsRepository } from './core/mocks/mock-alerts.repository';
 import { MockClinicalConsultationRepository } from './core/mocks/mock-clinical-consultation.repository';
 import { MockConsentProfessionalRepository } from './core/mocks/mock-consent-professional.repository';
 import { MockIdentityRepository } from './core/mocks/mock-identity.repository';
+import { MockIntegrationRepository } from './core/mocks/mock-integration.repository';
 import { MockNotificationsRepository } from './core/mocks/mock-notifications.repository';
 import { HttpNotificationsRepository } from './core/notifications/http-notifications.repository';
 import { NOTIFICATIONS_REPOSITORY } from './core/notifications/notifications.repository';
@@ -21,6 +22,8 @@ import { ALERTS_REPOSITORY } from './features/professional/patient/alerts/data/a
 import { HttpAlertsRepository } from './features/professional/patient/alerts/data/http-alerts.repository';
 import { CLINICAL_CONSULTATION_REPOSITORY } from './features/professional/patient/data/clinical-consultation.repository';
 import { HttpClinicalConsultationRepository } from './features/professional/patient/data/http-clinical-consultation.repository';
+import { HttpIntegrationRepository } from './features/professional/patient/sources/data/http-integration.repository';
+import { INTEGRATION_REPOSITORY } from './features/professional/patient/sources/data/integration.repository';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -62,6 +65,12 @@ export const appConfig: ApplicationConfig = {
       useClass: environment.useMocks
         ? MockConsentProfessionalRepository
         : HttpConsentProfessionalRepository,
+    },
+    {
+      provide: INTEGRATION_REPOSITORY,
+      useClass: environment.useMocks
+        ? MockIntegrationRepository
+        : HttpIntegrationRepository,
     },
   ],
 };

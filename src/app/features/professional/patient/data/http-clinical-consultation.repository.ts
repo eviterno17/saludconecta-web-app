@@ -7,10 +7,13 @@ import {
   ProvenanceDetail,
 } from '../../../../core/models/clinical.models';
 import {
+  AssistantAnswer,
+  AssistantQuestionRequest,
   ClinicalDocument,
   ClinicalDocumentType,
   ClinicalSummary,
   DocumentPage,
+  GlossaryEntry,
   HistoryFilter,
   HistoryPage,
   ObservationFilter,
@@ -158,6 +161,24 @@ export class HttpClinicalConsultationRepository
   ): Observable<ClinicalDocument> {
     return this.http.get<ClinicalDocument>(
       `${this.config.apiBaseUrl}/api/v1/patients/${patientId}/references/${referenceId}/counter-reference`,
+    );
+  }
+
+  askAssistant(body: AssistantQuestionRequest): Observable<AssistantAnswer> {
+    return this.http.post<AssistantAnswer>(
+      `${this.config.apiBaseUrl}/api/v1/clinical-assistant/questions`,
+      body,
+    );
+  }
+
+  getGlossary(term?: string): Observable<GlossaryEntry[]> {
+    let params = new HttpParams();
+    if (term?.trim()) {
+      params = params.set('term', term.trim());
+    }
+    return this.http.get<GlossaryEntry[]>(
+      `${this.config.apiBaseUrl}/api/v1/glossary`,
+      { params },
     );
   }
 }

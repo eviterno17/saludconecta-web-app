@@ -5,10 +5,13 @@ import {
   ProvenanceDetail,
 } from '../../../../core/models/clinical.models';
 import {
+  AssistantAnswer,
+  AssistantQuestionRequest,
   ClinicalDocument,
   ClinicalDocumentType,
   ClinicalSummary,
   DocumentPage,
+  GlossaryEntry,
   HistoryFilter,
   HistoryPage,
   ObservationFilter,
@@ -50,6 +53,8 @@ export interface ClinicalConsultationRepository {
     patientId: string,
     referenceId: string,
   ): Observable<ClinicalDocument>;
+  askAssistant(body: AssistantQuestionRequest): Observable<AssistantAnswer>;
+  getGlossary(term?: string): Observable<GlossaryEntry[]>;
 }
 
 export const CLINICAL_CONSULTATION_REPOSITORY =

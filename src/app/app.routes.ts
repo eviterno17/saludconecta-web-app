@@ -11,6 +11,7 @@ import { PatientDocumentsPageComponent } from './features/professional/patient/d
 import { PatientHistoryPageComponent } from './features/professional/patient/history/patient-history.page';
 import { PatientResultsPageComponent } from './features/professional/patient/results/patient-results.page';
 import { PatientContainerPageComponent } from './features/professional/patient/shell/patient-container.page';
+import { PatientSourcesPageComponent } from './features/professional/patient/sources/patient-sources.page';
 import { PatientSummaryPageComponent } from './features/professional/patient/summary/patient-summary.page';
 
 export const routes: Routes = [
@@ -48,11 +49,7 @@ export const routes: Routes = [
           { path: 'results', component: PatientResultsPageComponent },
           { path: 'documents', component: PatientDocumentsPageComponent },
           { path: 'alerts', component: PatientAlertsPageComponent },
-          {
-            path: 'sources',
-            component: StagePlaceholderPageComponent,
-            data: { title: 'Fuentes FHIR' },
-          },
+          { path: 'sources', component: PatientSourcesPageComponent },
           { path: '', pathMatch: 'full', redirectTo: 'summary' },
         ],
       },

@@ -1,12 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Subscription } from 'rxjs';
 import {
   ScButtonComponent,
   ScPatientHeaderComponent,
   ScToastService,
 } from '../../../../shared/ui';
+import { AssistantDrawerComponent } from '../assistant/assistant-drawer.component';
 import { ProvenanceDrawerComponent } from '../summary/provenance-drawer.component';
 import { PatientContextStore } from './patient-context.store';
 
@@ -20,6 +21,7 @@ import { PatientContextStore } from './patient-context.store';
     ScButtonComponent,
     ScPatientHeaderComponent,
     ProvenanceDrawerComponent,
+    AssistantDrawerComponent,
   ],
   template: `
     <div class="space-y-4">
@@ -120,12 +122,18 @@ import { PatientContextStore } from './patient-context.store';
       [recordId]="contextStore.provenanceRecordId()"
       (closed)="contextStore.closeProvenance()"
     ></app-provenance-drawer>
+
+    <app-assistant-drawer
+      [open]="contextStore.assistantOpen()"
+      [patientId]="contextStore.patientId()"
+      (closed)="contextStore.closeAssistant()"
+      (sourceSelected)="contextStore.openProvenance($event)"
+    ></app-assistant-drawer>
   `,
 })
 export class PatientContainerPageComponent implements OnInit, OnDestroy {
   readonly contextStore = inject(PatientContextStore);
   private readonly route = inject(ActivatedRoute);
-  private readonly router = inject(Router);
   private readonly toast = inject(ScToastService);
   private paramSub?: Subscription;
 
@@ -153,11 +161,5 @@ export class PatientContainerPageComponent implements OnInit, OnDestroy {
 
   openAssistant(): void {
     this.contextStore.openAssistant();
-    if (!this.router.url.includes('/sources')) {
-      this.toast.show(
-        'El panel del asistente clínico estará disponible desde la etapa 8.',
-        'info',
-      );
-    }
   }
 }
