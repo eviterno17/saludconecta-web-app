@@ -159,3 +159,32 @@ export interface ReferenceItem {
   reason?: string | null;
   hasCounterReference: boolean;
 }
+
+export type AssistantAnswerStatus =
+  | 'ANSWERED'
+  | 'INSUFFICIENT_DATA'
+  | 'OUT_OF_SCOPE';
+
+export interface AssistantQuestionRequest {
+  question: string;
+  patientId?: string;
+  contextRecordId?: string | null;
+}
+
+export interface AssistantSourceRef {
+  recordId: string;
+  label: string;
+}
+
+export interface AssistantAnswer {
+  status: AssistantAnswerStatus;
+  answer: string;
+  sources: AssistantSourceRef[];
+  disclaimer?: string;
+}
+
+export interface GlossaryEntry {
+  term: string;
+  definition: string;
+  synonyms?: string[];
+}

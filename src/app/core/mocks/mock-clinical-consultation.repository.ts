@@ -6,10 +6,13 @@ import {
   ProvenanceDetail,
 } from '../models/clinical.models';
 import {
+  AssistantAnswer,
+  AssistantQuestionRequest,
   ClinicalDocument,
   ClinicalDocumentType,
   ClinicalSummary,
   DocumentPage,
+  GlossaryEntry,
   HistoryEntry,
   HistoryFilter,
   HistoryPage,
@@ -757,6 +760,93 @@ export class MockClinicalConsultationRepository
       );
     }
     return of(linked);
+  }
+
+  askAssistant(body: AssistantQuestionRequest): Observable<AssistantAnswer> {
+    const q = body.question.toLowerCase();
+    if (q.includes('receta') || q.includes('diagnost') || q.includes('tratamiento')) {
+      return of({
+        status: 'OUT_OF_SCOPE',
+        answer:
+          'No puedo dar diagnósticos ni indicar tratamientos. Puedo resumir y ubicar datos clínicos registrados del paciente.',
+        sources: [],
+        disclaimer: 'Informa y localiza datos; no da diagnósticos.',
+      });
+    }
+    if (q.includes('alerg')) {
+      return of({
+        status: 'ANSWERED',
+        answer:
+          'El expediente registra alergia crítica a Penicilina (urticaria severa), validada en C.S. Santa Rosa.',
+        sources: [
+          {
+            recordId: 'alg-1',
+            label: 'Alergia: Penicilina · C.S. Santa Rosa · 10/08/2026',
+          },
+        ],
+        disclaimer: 'Informa y localiza datos; no da diagnósticos.',
+      });
+    }
+    if (q.includes('glucos') || q.includes('azucar') || q.includes('laboratorio')) {
+      return of({
+        status: 'ANSWERED',
+        answer:
+          'El último resultado de glucosa registrado es 420 mg/dL (Crítico) en Hospital Regional el 26/11/2026, junto con HbA1c de 8.2 %.',
+        sources: [
+          {
+            recordId: '1348df1a-20dd-4374-b978-fd44723991dc',
+            label: 'Glucosa 420 mg/dL · Hospital Regional · 26/11/2026',
+          },
+          {
+            recordId: 'obs-hba1c',
+            label: 'HbA1c 8.2 % · C.S. Santa Rosa · 20/09/2026',
+          },
+        ],
+        disclaimer: 'Informa y localiza datos; no da diagnósticos.',
+      });
+    }
+    return of({
+      status: 'INSUFFICIENT_DATA',
+      answer:
+        'No se encontró información suficiente sobre ese punto en las fuentes disponibles actualmente para este paciente.',
+      sources: [],
+      disclaimer: 'Informa y localiza datos; no da diagnósticos.',
+    });
+  }
+
+  getGlossary(term?: string): Observable<GlossaryEntry[]> {
+    const entries: GlossaryEntry[] = [
+      {
+        term: 'HbA1c',
+        definition:
+          'Hemoglobina glicosilada: refleja el promedio de glucosa en sangre durante los últimos 2 a 3 meses.',
+        synonyms: ['Hemoglobina A1c', 'Glucosilada'],
+      },
+      {
+        term: 'Epicrisis',
+        definition:
+          'Resumen clínico emitido al cierre de una hospitalización o atención de emergencia.',
+        synonyms: ['Informe de alta'],
+      },
+      {
+        term: 'Contrarreferencia',
+        definition:
+          'Respuesta clínica que envía el establecimiento receptor al establecimiento que refirió al paciente.',
+        synonyms: ['Retorno clínico'],
+      },
+    ];
+    const query = term?.trim().toLowerCase();
+    if (!query) {
+      return of(entries);
+    }
+    return of(
+      entries.filter(
+        (e) =>
+          e.term.toLowerCase().includes(query) ||
+          e.definition.toLowerCase().includes(query) ||
+          (e.synonyms ?? []).some((s) => s.toLowerCase().includes(query)),
+      ),
+    );
   }
 
   private forbiddenError(): Observable<never> {
