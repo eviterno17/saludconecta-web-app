@@ -1,5 +1,6 @@
 import {
   Coverage,
+  EstablishmentSummary,
   InformationStatus,
   PatientAuthorizationState,
   Provenance,
@@ -65,4 +66,63 @@ export interface ClinicalSummary {
   conditions: CategorySection<Condition>;
   medications: CategorySection<Medication>;
   latestObservations: CategorySection<Observation>;
+}
+
+export type EncounterType = 'OUTPATIENT' | 'EMERGENCY' | 'INPATIENT' | 'OTHER';
+
+export interface HistoryEntry {
+  recordId: string;
+  provenance: Provenance;
+  date: string;
+  type: EncounterType;
+  establishment: EstablishmentSummary;
+  reason?: string | null;
+  practitioner?: string | null;
+}
+
+export interface HistoryPage {
+  status: InformationStatus;
+  items: HistoryEntry[];
+  page: number;
+  size: number;
+  total: number;
+}
+
+export interface HistoryFilter {
+  from?: string;
+  to?: string;
+  establishmentId?: string;
+  page?: number;
+  size?: number;
+}
+
+export interface ObservationPage {
+  status: InformationStatus;
+  items: Observation[];
+  page: number;
+  size: number;
+  total: number;
+}
+
+export interface ObservationFilter {
+  code?: string;
+  from?: string;
+  to?: string;
+  page?: number;
+  size?: number;
+}
+
+export interface ObservationSeriesPoint {
+  value: number;
+  effectiveAt: string;
+  provenance: Provenance;
+}
+
+export interface ObservationSeries {
+  code: string;
+  display: string;
+  unit: string;
+  referenceLow?: number | null;
+  referenceHigh?: number | null;
+  points: ObservationSeriesPoint[];
 }

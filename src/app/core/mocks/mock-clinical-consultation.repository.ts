@@ -1,9 +1,19 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
-import { ProvenanceDetail } from '../models/clinical.models';
+import {
+  Establishment,
+  ProvenanceDetail,
+} from '../models/clinical.models';
 import {
   ClinicalSummary,
+  HistoryEntry,
+  HistoryFilter,
+  HistoryPage,
+  Observation,
+  ObservationFilter,
+  ObservationPage,
+  ObservationSeries,
   PatientAuthorizationStatus,
 } from '../../features/professional/patient/data/clinical-consultation.models';
 import { ClinicalConsultationRepository } from '../../features/professional/patient/data/clinical-consultation.repository';
@@ -163,6 +173,164 @@ export class MockClinicalConsultationRepository
     },
   };
 
+  private readonly establishmentsData: Establishment[] = [
+    {
+      establishmentId: '11111111-0000-0000-0000-000000000001',
+      name: 'C.S. Santa Rosa',
+      level: 'I-3',
+      district: 'San Juan de Lurigancho',
+    },
+    {
+      establishmentId: '11111111-0000-0000-0000-000000000002',
+      name: 'Hospital Regional',
+      level: 'II-2',
+      district: 'Cercado',
+    },
+  ];
+
+  private readonly historyByPatient: Record<string, HistoryEntry[]> = {
+    '22222222-0000-0000-0000-000000000001': [
+      {
+        recordId: 'enc-1',
+        date: '2026-11-26T02:45:00Z',
+        type: 'EMERGENCY',
+        establishment: {
+          establishmentId: '11111111-0000-0000-0000-000000000002',
+          name: 'Hospital Regional',
+        },
+        reason: 'Hiperglicemia severa y deshidratación leve',
+        practitioner: 'Martín Vega',
+        provenance: {
+          sourceId: 'fuente-b',
+          establishmentId: '11111111-0000-0000-0000-000000000002',
+          establishmentName: 'Hospital Regional',
+          recordedAt: '2026-11-26T02:45:00Z',
+          author: 'Martín Vega',
+          validationStatus: 'VALIDATED',
+        },
+      },
+      {
+        recordId: 'enc-2',
+        date: '2026-10-12T09:15:00Z',
+        type: 'OUTPATIENT',
+        establishment: {
+          establishmentId: '11111111-0000-0000-0000-000000000001',
+          name: 'C.S. Santa Rosa',
+        },
+        reason: 'Control ambulatorio de diabetes mellitus tipo 2',
+        practitioner: 'Luis Mendoza',
+        provenance: {
+          sourceId: 'fuente-a',
+          establishmentId: '11111111-0000-0000-0000-000000000001',
+          establishmentName: 'C.S. Santa Rosa',
+          recordedAt: '2026-10-12T09:15:00Z',
+          author: 'Luis Mendoza',
+          validationStatus: 'VALIDATED',
+        },
+      },
+      {
+        recordId: 'enc-3',
+        date: '2026-08-10T10:00:00Z',
+        type: 'OUTPATIENT',
+        establishment: {
+          establishmentId: '11111111-0000-0000-0000-000000000001',
+          name: 'C.S. Santa Rosa',
+        },
+        reason: 'Evaluación inicial y registro de alergia a penicilina',
+        practitioner: 'Luis Mendoza',
+        provenance: {
+          sourceId: 'fuente-a',
+          establishmentId: '11111111-0000-0000-0000-000000000001',
+          establishmentName: 'C.S. Santa Rosa',
+          recordedAt: '2026-08-10T10:00:00Z',
+          author: 'Luis Mendoza',
+          validationStatus: 'VALIDATED',
+        },
+      },
+    ],
+  };
+
+  private readonly observationsByPatient: Record<string, Observation[]> = {
+    '22222222-0000-0000-0000-000000000001': [
+      {
+        recordId: '1348df1a-20dd-4374-b978-fd44723991dc',
+        code: '2345-7',
+        display: 'Glucosa',
+        value: 420,
+        unit: 'mg/dL',
+        referenceLow: 70,
+        referenceHigh: 100,
+        interpretation: 'CRITICAL',
+        effectiveAt: '2026-11-26T03:10:00Z',
+        provenance: {
+          sourceId: 'fuente-b',
+          establishmentId: '11111111-0000-0000-0000-000000000002',
+          establishmentName: 'Hospital Regional',
+          recordedAt: '2026-11-26T03:10:00Z',
+          author: 'Martín Vega',
+          validationStatus: 'VALIDATED',
+        },
+      },
+      {
+        recordId: 'obs-glu-2',
+        code: '2345-7',
+        display: 'Glucosa',
+        value: 168,
+        unit: 'mg/dL',
+        referenceLow: 70,
+        referenceHigh: 100,
+        interpretation: 'HIGH',
+        effectiveAt: '2026-10-12T08:40:00Z',
+        provenance: {
+          sourceId: 'fuente-a',
+          establishmentId: '11111111-0000-0000-0000-000000000001',
+          establishmentName: 'C.S. Santa Rosa',
+          recordedAt: '2026-10-12T08:40:00Z',
+          author: 'Carmen Torres',
+          validationStatus: 'VALIDATED',
+        },
+      },
+      {
+        recordId: 'obs-glu-3',
+        code: '2345-7',
+        display: 'Glucosa',
+        value: 132,
+        unit: 'mg/dL',
+        referenceLow: 70,
+        referenceHigh: 100,
+        interpretation: 'HIGH',
+        effectiveAt: '2026-08-10T08:15:00Z',
+        provenance: {
+          sourceId: 'fuente-a',
+          establishmentId: '11111111-0000-0000-0000-000000000001',
+          establishmentName: 'C.S. Santa Rosa',
+          recordedAt: '2026-08-10T08:15:00Z',
+          author: 'Carmen Torres',
+          validationStatus: 'VALIDATED',
+        },
+      },
+      {
+        recordId: 'obs-hba1c',
+        code: '4548-4',
+        display: 'Hemoglobina glicosilada (HbA1c)',
+        value: 8.2,
+        unit: '%',
+        referenceLow: 4,
+        referenceHigh: 5.7,
+        interpretation: 'HIGH',
+        effectiveAt: '2026-09-20T09:00:00Z',
+        provenance: {
+          sourceId: 'fuente-a',
+          establishmentId: '11111111-0000-0000-0000-000000000001',
+          establishmentName: 'C.S. Santa Rosa',
+          recordedAt: '2026-09-20T09:00:00Z',
+          author: 'Carmen Torres',
+          validationStatus: 'NOT_VALIDATED',
+        },
+      },
+    ],
+  };
+
   getAuthorizationStatus(
     patientId: string,
   ): Observable<PatientAuthorizationStatus> {
@@ -225,5 +393,129 @@ export class MockClinicalConsultationRepository
       sourceVersion: '2',
       integratedAt: '2026-12-01T14:02:00Z',
     });
+  }
+
+  getHistory(
+    patientId: string,
+    filter?: HistoryFilter,
+  ): Observable<HistoryPage> {
+    if (!this.summaryByPatient[patientId]) {
+      return this.forbiddenError();
+    }
+    let items = [...(this.historyByPatient[patientId] ?? [])];
+    if (filter?.establishmentId) {
+      items = items.filter(
+        (e) => e.establishment.establishmentId === filter.establishmentId,
+      );
+    }
+    if (filter?.from) {
+      const from = filter.from;
+      items = items.filter((e) => e.date.slice(0, 10) >= from);
+    }
+    if (filter?.to) {
+      const to = filter.to;
+      items = items.filter((e) => e.date.slice(0, 10) <= to);
+    }
+    return of({
+      status: items.length > 0 ? 'AVAILABLE' : 'NOT_AVAILABLE',
+      items,
+      page: filter?.page ?? 1,
+      size: filter?.size ?? 20,
+      total: items.length,
+    });
+  }
+
+  getObservations(
+    patientId: string,
+    filter?: ObservationFilter,
+  ): Observable<ObservationPage> {
+    const summary = this.summaryByPatient[patientId];
+    if (!summary) {
+      return this.forbiddenError();
+    }
+    if (summary.latestObservations.status === 'NOT_AUTHORIZED') {
+      return of({
+        status: 'NOT_AUTHORIZED',
+        items: [],
+        page: 1,
+        size: filter?.size ?? 20,
+        total: 0,
+      });
+    }
+    let items = [...(this.observationsByPatient[patientId] ?? [])];
+    if (filter?.code) {
+      const code = filter.code.toLowerCase();
+      items = items.filter(
+        (o) =>
+          o.code.toLowerCase().includes(code) ||
+          o.display.toLowerCase().includes(code),
+      );
+    }
+    if (filter?.from) {
+      const from = filter.from;
+      items = items.filter((o) => o.effectiveAt.slice(0, 10) >= from);
+    }
+    if (filter?.to) {
+      const to = filter.to;
+      items = items.filter((o) => o.effectiveAt.slice(0, 10) <= to);
+    }
+    return of({
+      status: items.length > 0 ? 'AVAILABLE' : 'NOT_AVAILABLE',
+      items,
+      page: filter?.page ?? 1,
+      size: filter?.size ?? 20,
+      total: items.length,
+    });
+  }
+
+  getObservationSeries(
+    patientId: string,
+    code: string,
+  ): Observable<ObservationSeries> {
+    const items = (this.observationsByPatient[patientId] ?? [])
+      .filter((o) => o.code === code && o.value !== null && o.value !== undefined)
+      .sort((a, b) => a.effectiveAt.localeCompare(b.effectiveAt));
+    const first = items[0];
+    if (!first) {
+      return of({
+        code,
+        display: code,
+        unit: '',
+        referenceLow: null,
+        referenceHigh: null,
+        points: [],
+      });
+    }
+    return of({
+      code: first.code,
+      display: first.display,
+      unit: first.unit ?? '',
+      referenceLow: first.referenceLow ?? null,
+      referenceHigh: first.referenceHigh ?? null,
+      points: items.map((o) => ({
+        value: o.value ?? 0,
+        effectiveAt: o.effectiveAt,
+        provenance: o.provenance,
+      })),
+    });
+  }
+
+  getEstablishments(): Observable<Establishment[]> {
+    return of([...this.establishmentsData]);
+  }
+
+  private forbiddenError(): Observable<never> {
+    return throwError(
+      () =>
+        new HttpErrorResponse({
+          status: 403,
+          error: {
+            title: 'Sin consentimiento vigente',
+            status: 403,
+            detail:
+              'No cuenta con consentimiento ni acceso de emergencia vigente para este paciente.',
+          },
+        }),
+    );
   }
 }

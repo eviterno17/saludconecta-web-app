@@ -6,6 +6,8 @@ import { LoginPageComponent } from './features/auth/login/login.page';
 import { ProfilePageComponent } from './features/auth/profile/profile.page';
 import { SentRequestsPageComponent } from './features/professional/access-requests/sent-requests.page';
 import { ProfessionalHomePageComponent } from './features/professional/home/professional-home.page';
+import { PatientHistoryPageComponent } from './features/professional/patient/history/patient-history.page';
+import { PatientResultsPageComponent } from './features/professional/patient/results/patient-results.page';
 import { PatientContainerPageComponent } from './features/professional/patient/shell/patient-container.page';
 import { PatientSummaryPageComponent } from './features/professional/patient/summary/patient-summary.page';
 
@@ -40,16 +42,8 @@ export const routes: Routes = [
         canActivate: [roleGuard(['PROFESSIONAL'])],
         children: [
           { path: 'summary', component: PatientSummaryPageComponent },
-          {
-            path: 'history',
-            component: StagePlaceholderPageComponent,
-            data: { title: 'Historial de atenciones' },
-          },
-          {
-            path: 'results',
-            component: StagePlaceholderPageComponent,
-            data: { title: 'Resultados y tendencias' },
-          },
+          { path: 'history', component: PatientHistoryPageComponent },
+          { path: 'results', component: PatientResultsPageComponent },
           {
             path: 'documents',
             component: StagePlaceholderPageComponent,
