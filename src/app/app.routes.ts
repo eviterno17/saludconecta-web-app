@@ -4,6 +4,8 @@ import { AppShellComponent } from './core/layout/app-shell.component';
 import { StagePlaceholderPageComponent } from './core/layout/stage-placeholder.page';
 import { LoginPageComponent } from './features/auth/login/login.page';
 import { ProfilePageComponent } from './features/auth/profile/profile.page';
+import { SentRequestsPageComponent } from './features/professional/access-requests/sent-requests.page';
+import { ProfessionalHomePageComponent } from './features/professional/home/professional-home.page';
 import { PatientContainerPageComponent } from './features/professional/patient/shell/patient-container.page';
 import { PatientSummaryPageComponent } from './features/professional/patient/summary/patient-summary.page';
 
@@ -24,15 +26,13 @@ export const routes: Routes = [
       },
       {
         path: 'professional/home',
-        component: StagePlaceholderPageComponent,
+        component: ProfessionalHomePageComponent,
         canActivate: [roleGuard(['PROFESSIONAL'])],
-        data: { title: 'Inicio del profesional' },
       },
       {
         path: 'professional/requests',
-        component: StagePlaceholderPageComponent,
+        component: SentRequestsPageComponent,
         canActivate: [roleGuard(['PROFESSIONAL'])],
-        data: { title: 'Solicitudes enviadas' },
       },
       {
         path: 'professional/patients/:patientId',
