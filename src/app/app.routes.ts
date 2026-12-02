@@ -1,20 +1,7 @@
 import { Routes } from '@angular/router';
 import { authGuard, guestGuard, roleGuard } from './core/auth/auth.guard';
 import { AppShellComponent } from './core/layout/app-shell.component';
-import { EmergencyReviewsPageComponent } from './features/admin/emergency-reviews/emergency-reviews.page';
-import { ProfessionalDetailPageComponent } from './features/admin/professionals/professional-detail.page';
-import { ProfessionalsListPageComponent } from './features/admin/professionals/professionals-list.page';
 import { LoginPageComponent } from './features/auth/login/login.page';
-import { ProfilePageComponent } from './features/auth/profile/profile.page';
-import { SentRequestsPageComponent } from './features/professional/access-requests/sent-requests.page';
-import { ProfessionalHomePageComponent } from './features/professional/home/professional-home.page';
-import { PatientAlertsPageComponent } from './features/professional/patient/alerts/patient-alerts.page';
-import { PatientDocumentsPageComponent } from './features/professional/patient/documents/patient-documents.page';
-import { PatientHistoryPageComponent } from './features/professional/patient/history/patient-history.page';
-import { PatientResultsPageComponent } from './features/professional/patient/results/patient-results.page';
-import { PatientContainerPageComponent } from './features/professional/patient/shell/patient-container.page';
-import { PatientSourcesPageComponent } from './features/professional/patient/sources/patient-sources.page';
-import { PatientSummaryPageComponent } from './features/professional/patient/summary/patient-summary.page';
 
 export const routes: Routes = [
   {
@@ -29,46 +16,103 @@ export const routes: Routes = [
     children: [
       {
         path: 'profile',
-        component: ProfilePageComponent,
+        loadComponent: () =>
+          import('./features/auth/profile/profile.page').then(
+            (m) => m.ProfilePageComponent,
+          ),
       },
       {
         path: 'professional/home',
-        component: ProfessionalHomePageComponent,
         canActivate: [roleGuard(['PROFESSIONAL'])],
+        loadComponent: () =>
+          import('./features/professional/home/professional-home.page').then(
+            (m) => m.ProfessionalHomePageComponent,
+          ),
       },
       {
         path: 'professional/requests',
-        component: SentRequestsPageComponent,
         canActivate: [roleGuard(['PROFESSIONAL'])],
+        loadComponent: () =>
+          import('./features/professional/access-requests/sent-requests.page').then(
+            (m) => m.SentRequestsPageComponent,
+          ),
       },
       {
         path: 'professional/patients/:patientId',
-        component: PatientContainerPageComponent,
         canActivate: [roleGuard(['PROFESSIONAL'])],
+        loadComponent: () =>
+          import(
+            './features/professional/patient/shell/patient-container.page'
+          ).then((m) => m.PatientContainerPageComponent),
         children: [
-          { path: 'summary', component: PatientSummaryPageComponent },
-          { path: 'history', component: PatientHistoryPageComponent },
-          { path: 'results', component: PatientResultsPageComponent },
-          { path: 'documents', component: PatientDocumentsPageComponent },
-          { path: 'alerts', component: PatientAlertsPageComponent },
-          { path: 'sources', component: PatientSourcesPageComponent },
+          {
+            path: 'summary',
+            loadComponent: () =>
+              import(
+                './features/professional/patient/summary/patient-summary.page'
+              ).then((m) => m.PatientSummaryPageComponent),
+          },
+          {
+            path: 'history',
+            loadComponent: () =>
+              import(
+                './features/professional/patient/history/patient-history.page'
+              ).then((m) => m.PatientHistoryPageComponent),
+          },
+          {
+            path: 'results',
+            loadComponent: () =>
+              import(
+                './features/professional/patient/results/patient-results.page'
+              ).then((m) => m.PatientResultsPageComponent),
+          },
+          {
+            path: 'documents',
+            loadComponent: () =>
+              import(
+                './features/professional/patient/documents/patient-documents.page'
+              ).then((m) => m.PatientDocumentsPageComponent),
+          },
+          {
+            path: 'alerts',
+            loadComponent: () =>
+              import(
+                './features/professional/patient/alerts/patient-alerts.page'
+              ).then((m) => m.PatientAlertsPageComponent),
+          },
+          {
+            path: 'sources',
+            loadComponent: () =>
+              import(
+                './features/professional/patient/sources/patient-sources.page'
+              ).then((m) => m.PatientSourcesPageComponent),
+          },
           { path: '', pathMatch: 'full', redirectTo: 'summary' },
         ],
       },
       {
         path: 'admin/professionals',
-        component: ProfessionalsListPageComponent,
         canActivate: [roleGuard(['ADMIN'])],
+        loadComponent: () =>
+          import(
+            './features/admin/professionals/professionals-list.page'
+          ).then((m) => m.ProfessionalsListPageComponent),
       },
       {
         path: 'admin/professionals/:accountId',
-        component: ProfessionalDetailPageComponent,
         canActivate: [roleGuard(['ADMIN'])],
+        loadComponent: () =>
+          import(
+            './features/admin/professionals/professional-detail.page'
+          ).then((m) => m.ProfessionalDetailPageComponent),
       },
       {
         path: 'admin/emergency-reviews',
-        component: EmergencyReviewsPageComponent,
         canActivate: [roleGuard(['ADMIN'])],
+        loadComponent: () =>
+          import(
+            './features/admin/emergency-reviews/emergency-reviews.page'
+          ).then((m) => m.EmergencyReviewsPageComponent),
       },
       {
         path: '',

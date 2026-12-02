@@ -38,6 +38,12 @@ interface NavLinkItem {
   ],
   template: `
     <div class="flex min-h-screen flex-col bg-background">
+      <a
+        href="#main-content"
+        class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+      >
+        Saltar al contenido principal
+      </a>
       <header class="sticky top-0 z-30 border-b border-border bg-surface">
         <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           <div class="flex items-center gap-3">
@@ -178,7 +184,7 @@ interface NavLinkItem {
           </nav>
         </aside>
 
-        <main class="min-w-0 flex-1 p-4 sm:p-6">
+        <main id="main-content" tabindex="-1" class="min-w-0 flex-1 p-4 sm:p-6 focus:outline-none">
           <router-outlet></router-outlet>
         </main>
       </div>
