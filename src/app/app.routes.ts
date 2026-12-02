@@ -4,6 +4,8 @@ import { AppShellComponent } from './core/layout/app-shell.component';
 import { StagePlaceholderPageComponent } from './core/layout/stage-placeholder.page';
 import { LoginPageComponent } from './features/auth/login/login.page';
 import { ProfilePageComponent } from './features/auth/profile/profile.page';
+import { PatientContainerPageComponent } from './features/professional/patient/shell/patient-container.page';
+import { PatientSummaryPageComponent } from './features/professional/patient/summary/patient-summary.page';
 
 export const routes: Routes = [
   {
@@ -33,10 +35,38 @@ export const routes: Routes = [
         data: { title: 'Solicitudes enviadas' },
       },
       {
-        path: 'professional/patients/:patientId/summary',
-        component: StagePlaceholderPageComponent,
+        path: 'professional/patients/:patientId',
+        component: PatientContainerPageComponent,
         canActivate: [roleGuard(['PROFESSIONAL'])],
-        data: { title: 'Resumen del paciente' },
+        children: [
+          { path: 'summary', component: PatientSummaryPageComponent },
+          {
+            path: 'history',
+            component: StagePlaceholderPageComponent,
+            data: { title: 'Historial de atenciones' },
+          },
+          {
+            path: 'results',
+            component: StagePlaceholderPageComponent,
+            data: { title: 'Resultados y tendencias' },
+          },
+          {
+            path: 'documents',
+            component: StagePlaceholderPageComponent,
+            data: { title: 'Documentos y referencias' },
+          },
+          {
+            path: 'alerts',
+            component: StagePlaceholderPageComponent,
+            data: { title: 'Alertas e inconsistencias' },
+          },
+          {
+            path: 'sources',
+            component: StagePlaceholderPageComponent,
+            data: { title: 'Fuentes FHIR' },
+          },
+          { path: '', pathMatch: 'full', redirectTo: 'summary' },
+        ],
       },
       {
         path: 'admin/professionals',
