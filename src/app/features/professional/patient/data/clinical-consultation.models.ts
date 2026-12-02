@@ -126,3 +126,36 @@ export interface ObservationSeries {
   referenceHigh?: number | null;
   points: ObservationSeriesPoint[];
 }
+
+export type ClinicalDocumentType =
+  | 'DISCHARGE_SUMMARY'
+  | 'REFERRAL'
+  | 'COUNTER_REFERRAL';
+
+export interface ClinicalDocument {
+  documentId: string;
+  type: ClinicalDocumentType;
+  title: string;
+  date: string;
+  provenance: Provenance;
+  contentType: string;
+  contentAvailable: boolean;
+  relatedDocumentId?: string | null;
+}
+
+export interface DocumentPage {
+  status: InformationStatus;
+  items: ClinicalDocument[];
+  page: number;
+  size: number;
+  total: number;
+}
+
+export interface ReferenceItem {
+  referenceId: string;
+  document: ClinicalDocument;
+  originEstablishment: EstablishmentSummary;
+  destinationEstablishment?: EstablishmentSummary | null;
+  reason?: string | null;
+  hasCounterReference: boolean;
+}

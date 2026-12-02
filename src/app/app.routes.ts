@@ -6,6 +6,7 @@ import { LoginPageComponent } from './features/auth/login/login.page';
 import { ProfilePageComponent } from './features/auth/profile/profile.page';
 import { SentRequestsPageComponent } from './features/professional/access-requests/sent-requests.page';
 import { ProfessionalHomePageComponent } from './features/professional/home/professional-home.page';
+import { PatientDocumentsPageComponent } from './features/professional/patient/documents/patient-documents.page';
 import { PatientHistoryPageComponent } from './features/professional/patient/history/patient-history.page';
 import { PatientResultsPageComponent } from './features/professional/patient/results/patient-results.page';
 import { PatientContainerPageComponent } from './features/professional/patient/shell/patient-container.page';
@@ -44,11 +45,7 @@ export const routes: Routes = [
           { path: 'summary', component: PatientSummaryPageComponent },
           { path: 'history', component: PatientHistoryPageComponent },
           { path: 'results', component: PatientResultsPageComponent },
-          {
-            path: 'documents',
-            component: StagePlaceholderPageComponent,
-            data: { title: 'Documentos y referencias' },
-          },
+          { path: 'documents', component: PatientDocumentsPageComponent },
           {
             path: 'alerts',
             component: StagePlaceholderPageComponent,
