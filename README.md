@@ -1,59 +1,50 @@
-# SaludconectaWebApp
+# SaludConecta — Portal Clínico Web (Angular 19)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.10.
+Aplicación web para los roles `PROFESSIONAL` y `ADMIN` de la red clínica SaludConecta (MINSA), conectada al API Gateway.
 
-## Development server
+## Requisitos
 
-To start a local development server, run:
+- Node.js 22+
+- npm 10+
+- Navegador compatible con Chrome/Edge Headless para pruebas Karma
 
-```bash
-ng serve
-```
+## Modos de ejecución
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### 1. Conectado al API Gateway en Render (por defecto)
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Configurado en `src/environments/environment.ts` (`https://saludconecta-api-gateway.onrender.com`, timeout de `75000 ms` por cold start):
 
 ```bash
-ng generate component component-name
+npm ci
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### 2. Modo Mock (sin backend)
 
 ```bash
-ng generate --help
+npx ng serve --configuration=mock
 ```
 
-## Building
-
-To build the project run:
+### 3. API Gateway local (`http://localhost:8080`)
 
 ```bash
-ng build
+npx ng serve --configuration=local
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## Verificación
 
 ```bash
-ng test
+npm run lint
+npm run test:ci
+npm run build
 ```
 
-## Running end-to-end tests
+## Rutas principales
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- `/login`: Inicio de sesión (`PROFESSIONAL` / `ADMIN`).
+- `/professional/home`: Buscador por documento, pacientes recientes y alertas críticas.
+- `/professional/requests`: Estado de solicitudes de acceso enviadas.
+- `/professional/patients/:patientId/*`: Resumen, Historial, Resultados, Documentos, Alertas, Fuentes FHIR, Procedencia y Asistente clínico.
+- `/admin/professionals`: Gestión y alta/desactivación de personal de salud.
+- `/admin/emergency-reviews`: Revisión administrativa de accesos de emergencia.
+- `/profile`: Datos de cuenta y cambio de contacto.

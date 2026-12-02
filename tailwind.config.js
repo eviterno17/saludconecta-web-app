@@ -1,0 +1,40 @@
+module.exports = {
+  content: ['./src/**/*.{html,ts}'],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#0B5A8C',
+        'primary-dark': '#08436A',
+        'primary-light': '#E6F0F7',
+        secondary: '#14A3A8',
+        'secondary-dark': '#0E7C80',
+        'secondary-light': '#E3F5F5',
+        ink: '#1F2933',
+        'text-muted': '#52606D',
+        border: '#CBD2D9',
+        background: '#F5F7FA',
+        surface: '#FFFFFF',
+        critical: '#C62828',
+        'critical-bg': '#FBEAEA',
+        warning: '#B45309',
+        'warning-bg': 'rgba(180, 83, 9, 0.1)',
+        success: '#1E7D45',
+        'success-bg': 'rgba(30, 125, 69, 0.1)',
+        info: '#1D5FBF',
+        'info-bg': 'rgba(29, 95, 191, 0.1)',
+        inactive: '#616E7C',
+        'inactive-bg': 'rgba(97, 110, 124, 0.1)',
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"Roboto Mono"', 'ui-monospace', 'monospace'],
+      },
+      borderRadius: {
+        control: '8px',
+        card: '12px',
+        modal: '16px',
+      },
+    },
+  },
+  plugins: [],
+};
