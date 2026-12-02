@@ -6,6 +6,7 @@ import { routes } from './app.routes';
 import { authInterceptor } from './core/http/auth.interceptor';
 import { correlationIdInterceptor } from './core/http/correlation-id.interceptor';
 import { timeoutInterceptor } from './core/http/timeout.interceptor';
+import { MockAdminRepository } from './core/mocks/mock-admin.repository';
 import { MockAlertsRepository } from './core/mocks/mock-alerts.repository';
 import { MockClinicalConsultationRepository } from './core/mocks/mock-clinical-consultation.repository';
 import { MockConsentProfessionalRepository } from './core/mocks/mock-consent-professional.repository';
@@ -14,6 +15,8 @@ import { MockIntegrationRepository } from './core/mocks/mock-integration.reposit
 import { MockNotificationsRepository } from './core/mocks/mock-notifications.repository';
 import { HttpNotificationsRepository } from './core/notifications/http-notifications.repository';
 import { NOTIFICATIONS_REPOSITORY } from './core/notifications/notifications.repository';
+import { ADMIN_REPOSITORY } from './features/admin/data/admin.repository';
+import { HttpAdminRepository } from './features/admin/data/http-admin.repository';
 import { HttpIdentityRepository } from './features/auth/data/http-identity.repository';
 import { IDENTITY_REPOSITORY } from './features/auth/data/identity.repository';
 import { CONSENT_PROFESSIONAL_REPOSITORY } from './features/professional/access-requests/data/consent-professional.repository';
@@ -71,6 +74,12 @@ export const appConfig: ApplicationConfig = {
       useClass: environment.useMocks
         ? MockIntegrationRepository
         : HttpIntegrationRepository,
+    },
+    {
+      provide: ADMIN_REPOSITORY,
+      useClass: environment.useMocks
+        ? MockAdminRepository
+        : HttpAdminRepository,
     },
   ],
 };
