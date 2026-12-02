@@ -1,1 +1,81 @@
-/* You can add global styles to this file, and also import other style files */
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/roboto-mono/400.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sc-primary: #0B5A8C;
+  --sc-primary-dark: #08436A;
+  --sc-primary-light: #E6F0F7;
+  --sc-secondary: #14A3A8;
+  --sc-secondary-dark: #0E7C80;
+  --sc-secondary-light: #E3F5F5;
+  --sc-ink: #1F2933;
+  --sc-text-muted: #52606D;
+  --sc-border: #CBD2D9;
+  --sc-background: #F5F7FA;
+  --sc-surface: #FFFFFF;
+  --sc-critical: #C62828;
+  --sc-critical-bg: #FBEAEA;
+  --sc-warning: #B45309;
+  --sc-warning-bg: rgba(180, 83, 9, 0.1);
+  --sc-success: #1E7D45;
+  --sc-success-bg: rgba(30, 125, 69, 0.1);
+  --sc-info: #1D5FBF;
+  --sc-info-bg: rgba(29, 95, 191, 0.1);
+  --sc-inactive: #616E7C;
+  --sc-inactive-bg: rgba(97, 110, 124, 0.1);
+}
+
+@layer base {
+  body {
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--sc-ink);
+    background-color: var(--sc-background);
+  }
+
+  h1 {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 600;
+  }
+
+  h2 {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+  }
+
+  h3 {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+  }
+}
+
+.material-symbols-rounded {
+  font-family: 'Material Symbols Rounded', sans-serif;
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sc-tabular {
+  font-variant-numeric: tabular-nums;
+}
