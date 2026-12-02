@@ -1,7 +1,9 @@
 import { Routes } from '@angular/router';
 import { authGuard, guestGuard, roleGuard } from './core/auth/auth.guard';
 import { AppShellComponent } from './core/layout/app-shell.component';
-import { StagePlaceholderPageComponent } from './core/layout/stage-placeholder.page';
+import { EmergencyReviewsPageComponent } from './features/admin/emergency-reviews/emergency-reviews.page';
+import { ProfessionalDetailPageComponent } from './features/admin/professionals/professional-detail.page';
+import { ProfessionalsListPageComponent } from './features/admin/professionals/professionals-list.page';
 import { LoginPageComponent } from './features/auth/login/login.page';
 import { ProfilePageComponent } from './features/auth/profile/profile.page';
 import { SentRequestsPageComponent } from './features/professional/access-requests/sent-requests.page';
@@ -55,15 +57,18 @@ export const routes: Routes = [
       },
       {
         path: 'admin/professionals',
-        component: StagePlaceholderPageComponent,
+        component: ProfessionalsListPageComponent,
         canActivate: [roleGuard(['ADMIN'])],
-        data: { title: 'Personal de salud' },
+      },
+      {
+        path: 'admin/professionals/:accountId',
+        component: ProfessionalDetailPageComponent,
+        canActivate: [roleGuard(['ADMIN'])],
       },
       {
         path: 'admin/emergency-reviews',
-        component: StagePlaceholderPageComponent,
+        component: EmergencyReviewsPageComponent,
         canActivate: [roleGuard(['ADMIN'])],
-        data: { title: 'Accesos de emergencia' },
       },
       {
         path: '',
