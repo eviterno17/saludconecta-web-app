@@ -6,6 +6,7 @@ import { LoginPageComponent } from './features/auth/login/login.page';
 import { ProfilePageComponent } from './features/auth/profile/profile.page';
 import { SentRequestsPageComponent } from './features/professional/access-requests/sent-requests.page';
 import { ProfessionalHomePageComponent } from './features/professional/home/professional-home.page';
+import { PatientAlertsPageComponent } from './features/professional/patient/alerts/patient-alerts.page';
 import { PatientDocumentsPageComponent } from './features/professional/patient/documents/patient-documents.page';
 import { PatientHistoryPageComponent } from './features/professional/patient/history/patient-history.page';
 import { PatientResultsPageComponent } from './features/professional/patient/results/patient-results.page';
@@ -46,11 +47,7 @@ export const routes: Routes = [
           { path: 'history', component: PatientHistoryPageComponent },
           { path: 'results', component: PatientResultsPageComponent },
           { path: 'documents', component: PatientDocumentsPageComponent },
-          {
-            path: 'alerts',
-            component: StagePlaceholderPageComponent,
-            data: { title: 'Alertas e inconsistencias' },
-          },
+          { path: 'alerts', component: PatientAlertsPageComponent },
           {
             path: 'sources',
             component: StagePlaceholderPageComponent,
